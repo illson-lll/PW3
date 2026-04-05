@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ua">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="
+https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css
+" rel="stylesheet">
+    <title>PR3</title>
+</head>
+
+<body>
+    <div class="container mt-5">
+        <div class="vstack gap-3 text-center">
+
+            <div class="shadow-sm  bg-light rounded p-2">
+                <h2><b>Облік сонячних електростанцій</b></h2>
+            </div>
+
+            <div class="container">
+                <div class=" row gap-2">
+                    <div class="col-sm p-4 shadow-sm bg-light rounded minw">
+                        <h3><b>Реєстрація приватної СЕС</b></h3>
+                        <div class="input-group flex-nowrap mb-3 ">
+                            <span class="input-group-text" id="addon-wrapping">👤</span>
+                            <input id="InputName" class="form-control" type="text" placeholder="ПІБ власника"
+                                aria-label="default input example">
+                        </div>
+                        <div class="input-group flex-nowrap mb-3 ">
+                            <span class="input-group-text" id="addon-wrapping">🏠</span>
+                            <input id="InputAddress" class="form-control" type="text" placeholder="Адреса"
+                                aria-label="default input example">
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <select id="InputTypeObject" class="form-select" id="floatingSelect"
+                                aria-label="Floating label select">
+                                <option selected disabled value="0">Тип об'єкта...</option>
+                                <option value="Roof">Дахова</option>
+                                <option value="Ground">Наземна</option>
+                                <option value="Combined">Комбінована</option>
+                                <option value="Facade">Фасадна</option>
+                            </select>
+                            <label for="floatingSelect">Тип об'єкта</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <select id="InputTypePanels" class="form-select" id="floatingSelect"
+                                aria-label="Floating label select">
+                                <option selected disabled value="0">Тип панелей...</option>
+                                <option value="Monocrystalline">Монокристалічні</option>
+                                <option value="Polocrystalline">Полікристалічні</option>
+                                <option value="Thin-film">Тонкоплівкові</option>
+                            </select>
+                            <label for="floatingSelect">Тип панелей</label>
+                        </div>
+                        <div class="row">
+                            <div class="col-12 col-md-6">
+                                <div class="input-group mb-3">
+                                    <span class="input-group-text">⚡</span>
+                                    <input id="InputWattage"
+                                        onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode == 46"
+                                        step="0.1" min="0.1" type="number" class="form-control"
+                                        placeholder="Потужність">
+                                    <span class="input-group-text">кВт</span>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <div class="input-group mb-3">
+                                    <span class="input-group-text">🔢</span>
+                                    <input id="InputQuantity"
+                                        onkeypress="return (event.charCode >= 48 && event.charCode <= 57)" min="1"
+                                        type="number" class="form-control" placeholder="Кількість">
+                                    <span class="input-group-text">шт</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12 col-md-6 mb-3">
+                                <select id="InputTypeBattery" class="form-select" aria-label="Default select example">
+                                    <option selected disabled value="0">Тип акумулятора...</option>
+                                    <option value="lifepo4">LiFePO4</option>
+                                    <option value="gel">GEL</option>
+                                    <option value="li-ion">Li-ion</option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div class="input-group">
+                                    <span class="input-group-text">🔋</span>
+                                    <input id="InputСapacity"
+                                        onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode == 46"
+                                        step="0.1" min="0.1" type="number" class="form-control" placeholder="Ємність">
+                                    <span class="input-group-text">кВт·год</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" id="reg" class="btn btn-primary">Зареєструвати</button>
+                        <button type="button" id="reset" class="btn btn-secondary">Скинути</button>
+                    </div>
+
+                    <div class="col-sm p-4 shadow-sm bg-light rounded minw">
+                        <div class="mb-3">
+                            <label for="selectStationId" class="form-label"><b>Пошук за ID:</b></label>
+                            <select id="selectStationId" class="form-select">
+                                <option value="all">ID не обрато...</option>
+                            </select>
+                        </div>
+                        <div id="StationsList">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
